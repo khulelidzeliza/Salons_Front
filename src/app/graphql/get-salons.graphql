@@ -13,5 +13,8 @@ query getSalons($where: SalonFilterInput) {
     phoneNumber
     price
     AverageRating
+    reviews {
+      star
+    }
   }
 }

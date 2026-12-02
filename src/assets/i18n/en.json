@@ -462,5 +462,32 @@
     "created": "Procedure added",
     "updated": "Procedure updated",
     "deleted": "Procedure deleted"
+  },
+  "reviews": {
+    "eyebrow": "Feedback",
+    "title": "What clients",
+    "titleEm": "say",
+    "write": "Write a review",
+    "editMine": "Edit your review",
+    "count": "{{count}} reviews",
+    "empty": "No reviews yet — be the first to share how your visit went.",
+    "you": "You",
+    "edit": "Edit",
+    "delete": "Delete",
+    "showAll": "Show all {{count}} reviews",
+    "starsLabel": "{{n}} out of 5 stars",
+    "sheetTitle": "How was your visit?",
+    "rating": "Your rating",
+    "placeholder": "Tell others about the service, the vibe, the result…",
+    "post": "Post review",
+    "posted": "Thanks! Your review is up.",
+    "updated": "Your review was updated.",
+    "deleted": "Your review was deleted.",
+    "saveFailed": "Couldn’t save your review. Please try again.",
+    "deleteFailed": "Couldn’t delete your review. Please try again.",
+    "deleteTitle": "Delete your review?",
+    "deleteMessage": "Your rating and comment will be removed from this salon.",
+    "loginTitle": "Sign in to write a review",
+    "loginMessage": "Create a free account or sign in to rate salons and share your experience."
   }
 }

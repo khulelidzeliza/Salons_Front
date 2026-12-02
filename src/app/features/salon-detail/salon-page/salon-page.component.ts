@@ -14,6 +14,7 @@ import { SalonResultsComponent } from '../components/salon-results/salon-results
 import { SalonMastersComponent } from '../components/salon-masters/salon-masters/salon-masters.component';
 import { SalonContactComponent } from '../components/salon-contact/salon-contact/salon-contact.component';
 import { SalonActionBarComponent } from '../components/salon-action-bar/salon-action-bar/salon-action-bar.component';
+import { SalonReviewsComponent } from '../components/salon-reviews/salon-reviews.component';
 import { EditSalonModalComponent } from '../../../shared/edit-salon-modal/edit-salon-modal.component';
 import { SalonSelectors } from '../../../store/salon-state/salon-selector';
 import { UserSelectors } from '../../../store/user-state/user.selector';
@@ -36,6 +37,7 @@ type SalonProcedure = NonNullable<SalonDetail['procedures']>[number];
     SalonMastersComponent,
     SalonContactComponent,
     SalonActionBarComponent,
+    SalonReviewsComponent,
     ProcedureEditorComponent,
     EditSalonModalComponent,
     ConfirmModalComponent,
@@ -57,10 +59,27 @@ export class SalonPageComponent {
   // ── Favorites ──
   readonly favoriteIds = this.store.selectSignal(UserSelectors.favoriteSalonIds);
   showLoginRequired = false;
+  loginReason: 'favorite' | 'review' = 'favorite';
+
+  /** Signed-in user's id (null for visitors) — the reviews section uses it to find "your" review */
+  currentUserId(): number | null {
+    const u = this.user();
+    return u ? Number(u.id) : null;
+  }
+
+  askToSignIn(reason: 'favorite' | 'review'): void {
+    this.loginReason = reason;
+    this.showLoginRequired = true;
+  }
+
+  /** Reload the salon after a review is posted / edited / deleted (rating and list update) */
+  reload(): void {
+    this.store.dispatch(new GetSalonById(this.salonId));
+  }
 
   onToggleFavorite(salon: SalonDetail): void {
     if (!this.user()) {
-      this.showLoginRequired = true;
+      this.askToSignIn('favorite');
       return;
     }
     this.store.dispatch(new ToggleFavorite({

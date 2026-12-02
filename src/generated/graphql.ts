@@ -483,14 +483,14 @@ export type GetSalonByIdQueryVariables = Exact<{
 }>;
 
 
-export type GetSalonByIdQuery = { getSalonById: Array<{ id: number, englishName: string, georgianName: string, email: string | null, location: string, phoneNumber: string, workingHours: string, description: string | null, facebookLink: string | null, instagramLink: string | null, isFavoritedByCurrentUser: boolean | null, pictures: Array<string>, price: BudgetLevel, AverageRating: number | null, userId: number, procedures: Array<{ id: number, salonId: number, masters: Array<string>, procedureType: ProcedureType, gender: Genders, finishedWorks: Array<string> }> }> };
+export type GetSalonByIdQuery = { getSalonById: Array<{ id: number, englishName: string, georgianName: string, email: string | null, location: string, phoneNumber: string, workingHours: string, description: string | null, facebookLink: string | null, instagramLink: string | null, isFavoritedByCurrentUser: boolean | null, pictures: Array<string>, price: BudgetLevel, AverageRating: number | null, userId: number, procedures: Array<{ id: number, salonId: number, masters: Array<string>, procedureType: ProcedureType, gender: Genders, finishedWorks: Array<string> }>, reviews: Array<{ id: number, star: Star, comment: string | null, authorName: string, userId: number, createdAt: string }> }> };
 
 export type GetSalonsQueryVariables = Exact<{
   where?: SalonFilterInput | null | undefined;
 }>;
 
 
-export type GetSalonsQuery = { getSalons: Array<{ id: number, englishName: string, georgianName: string, location: string, pictures: Array<string>, description: string | null, facebookLink: string | null, instagramLink: string | null, userId: number, isFavoritedByCurrentUser: boolean | null, phoneNumber: string, price: BudgetLevel, AverageRating: number | null }> };
+export type GetSalonsQuery = { getSalons: Array<{ id: number, englishName: string, georgianName: string, location: string, pictures: Array<string>, description: string | null, facebookLink: string | null, instagramLink: string | null, userId: number, isFavoritedByCurrentUser: boolean | null, phoneNumber: string, price: BudgetLevel, AverageRating: number | null, reviews: Array<{ star: Star }> }> };
 
 export type GetMySalonsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -574,6 +574,14 @@ export const GetSalonByIdDocument = gql`
       gender
       finishedWorks
     }
+    reviews {
+      id
+      star
+      comment
+      authorName
+      userId
+      createdAt
+    }
   }
 }
     `;
@@ -604,6 +612,9 @@ export const GetSalonsDocument = gql`
     phoneNumber
     price
     AverageRating
+    reviews {
+      star
+    }
   }
 }
     `;

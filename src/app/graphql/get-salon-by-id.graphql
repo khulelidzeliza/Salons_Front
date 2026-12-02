@@ -23,5 +23,13 @@ query getSalonById($id: Int!) {
       gender
       finishedWorks
     }
+    reviews {
+      id
+      star
+      comment
+      authorName
+      userId
+      createdAt
+    }
   }
 }

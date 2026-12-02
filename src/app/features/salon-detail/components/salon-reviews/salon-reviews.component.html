@@ -1,0 +1,126 @@
+<section class="reviews">
+  <div class="reviews__head">
+    <header class="section-header">
+      <p class="section-header__eyebrow">{{ 'reviews.eyebrow' | translate }}</p>
+      <h2>{{ 'reviews.title' | translate }} <em>{{ 'reviews.titleEm' | translate }}</em></h2>
+    </header>
+
+    @if (!isOwner) {
+      <button type="button" class="btn btn-primary reviews__write" (click)="openSheet()">
+        {{ (mine ? 'reviews.editMine' : 'reviews.write') | translate }}
+      </button>
+    }
+  </div>
+
+  @if (sorted.length) {
+    <div class="reviews__layout">
+      <!-- Summary -->
+      <div class="reviews__summary">
+        <div>
+          <div class="reviews__avg">{{ average.toFixed(1) }}</div>
+          <div class="reviews__avg-stars" aria-hidden="true">{{ starsText(roundedAverage) }}</div>
+          <div class="reviews__count">{{ 'reviews.count' | translate: { count: sorted.length } }}</div>
+        </div>
+        <div class="reviews__dist">
+          @for (d of distribution; track d.n) {
+            <div class="reviews__dist-row">
+              <span class="reviews__dist-n">{{ d.n }}</span>
+              <span class="reviews__dist-track"><span class="reviews__dist-bar" [style.width.%]="d.pct"></span></span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- List -->
+      <div class="reviews__list">
+        @for (r of visible; track r.id) {
+          <article class="review" [class.review--mine]="isMine(r)">
+            <div class="review__top">
+              <div class="review__who">
+                <span class="review__avatar" aria-hidden="true">{{ initials(r.authorName) }}</span>
+                <div class="review__meta">
+                  <div class="review__name">
+                    {{ r.authorName }}
+                    @if (isMine(r)) { <span class="review__you">{{ 'reviews.you' | translate }}</span> }
+                  </div>
+                  <div class="review__date">{{ date(r.createdAt) }}</div>
+                </div>
+              </div>
+              <span class="review__stars" [attr.aria-label]="'reviews.starsLabel' | translate: { n: r.stars }">{{ starsText(r.stars) }}</span>
+            </div>
+
+            @if (r.comment) {
+              <p class="review__text">{{ r.comment }}</p>
+            }
+
+            @if (isMine(r)) {
+              <div class="review__own">
+                <button type="button" class="review__link" (click)="openSheet()">{{ 'reviews.edit' | translate }}</button>
+                <button type="button" class="review__link review__link--danger" (click)="confirmDelete = true">{{ 'reviews.delete' | translate }}</button>
+              </div>
+            }
+          </article>
+        }
+
+        @if (sorted.length > visible.length) {
+          <button type="button" class="btn reviews__more" (click)="showAll = true">
+            {{ 'reviews.showAll' | translate: { count: sorted.length } }}
+          </button>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="reviews__empty">
+      <p>{{ 'reviews.empty' | translate }}</p>
+    </div>
+  }
+</section>
+
+<!-- Write / edit sheet -->
+@if (sheetOpen()) {
+  <div class="scrim" (click)="closeSheet()"></div>
+  <div class="modal">
+    <div class="modal__panel review-sheet" role="dialog" aria-modal="true" [attr.aria-label]="'reviews.sheetTitle' | translate">
+      <div class="review-sheet__head">
+        <div>
+          <p class="review-sheet__eyebrow">{{ salonName }}</p>
+          <h3 class="review-sheet__title">{{ 'reviews.sheetTitle' | translate }}</h3>
+        </div>
+        <button type="button" class="review-sheet__close" (click)="closeSheet()" [attr.aria-label]="'common.close' | translate">✕</button>
+      </div>
+
+      <div class="review-sheet__stars" role="radiogroup" [attr.aria-label]="'reviews.rating' | translate">
+        @for (n of starButtons; track n) {
+          <button type="button" class="review-sheet__star" [class.is-on]="n <= draftStars()"
+            role="radio" [attr.aria-checked]="n === draftStars()"
+            [attr.aria-label]="'reviews.starsLabel' | translate: { n: n }"
+            (click)="draftStars.set(n)">★</button>
+        }
+      </div>
+
+      <textarea class="review-sheet__text" rows="4" [maxLength]="maxComment"
+        [value]="draftText()" (input)="onText($event)"
+        [placeholder]="'reviews.placeholder' | translate"></textarea>
+      <div class="review-sheet__counter">{{ draftText().length }} / {{ maxComment }}</div>
+
+      <div class="review-sheet__actions">
+        <button type="button" class="btn" (click)="closeSheet()" [disabled]="saving()">{{ 'common.cancel' | translate }}</button>
+        <button type="button" class="btn btn-primary" (click)="post()" [disabled]="!canPost">
+          {{ (saving() ? 'common.saving' : (mine ? 'common.saveChanges' : 'reviews.post')) | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<app-confirm-modal
+  [open]="confirmDelete"
+  variant="danger"
+  [loading]="deleting"
+  [title]="'reviews.deleteTitle' | translate"
+  [message]="'reviews.deleteMessage' | translate"
+  [confirmText]="'reviews.delete' | translate"
+  [cancelText]="'common.keepIt' | translate"
+  (confirmed)="deleteMine()"
+  (cancelled)="confirmDelete = false">
+</app-confirm-modal>

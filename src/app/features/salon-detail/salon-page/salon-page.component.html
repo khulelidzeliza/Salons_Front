@@ -36,6 +36,16 @@
       (add)="openEditProcedure(vm.procedures)">
     </app-salon-masters>
 
+    <app-salon-reviews appReveal
+      [salonId]="+salon.id"
+      [salonName]="salon.englishName"
+      [reviews]="salon.reviews"
+      [currentUserId]="currentUserId()"
+      [isOwner]="vm.owner"
+      (changed)="reload()"
+      (loginRequired)="askToSignIn('review')">
+    </app-salon-reviews>
+
     <app-salon-contact appReveal [salon]="salon"></app-salon-contact>
 
     <app-salon-action-bar appReveal [salon]="salon"></app-salon-action-bar>
@@ -61,11 +71,11 @@
   </ng-container>
 </ng-container>
 
-<!-- Shown when a signed-out visitor taps ♥ Save -->
+<!-- Shown when a signed-out visitor taps ♥ Save or "Write a review" -->
 <app-confirm-modal
   [open]="showLoginRequired"
-  [title]="'header.loginRequired.title' | translate"
-  [message]="'header.loginRequired.message' | translate"
+  [title]="(loginReason === 'review' ? 'reviews.loginTitle' : 'header.loginRequired.title') | translate"
+  [message]="(loginReason === 'review' ? 'reviews.loginMessage' : 'header.loginRequired.message') | translate"
   [confirmText]="'header.loginRequired.confirm' | translate"
   [cancelText]="'header.loginRequired.cancel' | translate"
   (confirmed)="goToSignIn()"
