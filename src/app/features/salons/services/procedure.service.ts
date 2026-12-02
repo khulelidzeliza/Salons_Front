@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { ProcedureType } from '../../../../generated/graphql';
 import { ProcedurePayload } from '../../../store/procedure-state/procedure-model';
 
@@ -13,6 +13,16 @@ export interface UpdateProcedurePayload {
   /** New photos to upload */
   newFinishedWorks: File[];
 }
+
+/** The API answers 200 with { isSuccess, error } even when it refuses a change */
+interface ApiResult { isSuccess?: boolean; error?: { status: number; message: string } | null; }
+
+/** Turns a refused Result (e.g. "not the owner") into an error, so the editor shows it instead of "Saved" */
+const failOnRefused = map((res: unknown) => {
+  const r = res as ApiResult | null;
+  if (r && r.isSuccess === false) throw r.error ?? { status: 400, message: 'Request failed' };
+  return res;
+});
 
 @Injectable({ providedIn: 'root' })
 export class ProcedureService {
@@ -28,7 +38,7 @@ export class ProcedureService {
     p.masters.forEach(m => fd.append('Masters', m));
     p.finishedWorks.forEach(file => fd.append('FinishedWorks', file));
 
-    return this.http.post(`${this.base}/add-procedure`, fd);
+    return this.http.post(`${this.base}/add-procedure`, fd).pipe(failOnRefused);
   }
 
   updateProcedure(p: UpdateProcedurePayload): Observable<unknown> {
@@ -39,10 +49,10 @@ export class ProcedureService {
     p.keepFinishedWorks.forEach(path => fd.append('KeepFinishedWorks', path));
     p.newFinishedWorks.forEach(file => fd.append('NewFinishedWorks', file));
 
-    return this.http.put(`${this.base}/update-procedure`, fd);
+    return this.http.put(`${this.base}/update-procedure`, fd).pipe(failOnRefused);
   }
 
   deleteProcedure(procedureId: number): Observable<unknown> {
-    return this.http.delete(`${this.base}/delete-procedure/${procedureId}`);
+    return this.http.delete(`${this.base}/delete-procedure/${procedureId}`).pipe(failOnRefused);
   }
 }

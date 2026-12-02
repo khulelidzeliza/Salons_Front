@@ -175,14 +175,19 @@
 }
 
 // ── Owner strip (only rendered for the salon's owner) ──
+// Bottom-right of the photo, lined up with the arrows; sits above them when there are several photos.
 .salon-hero__owner {
+  --owner-gap: clamp(24px, 3vw, 40px);           // same as the arrows' bottom / right
+  position: absolute;
+  z-index: 2;
+  right: clamp(20px, 3vw, 40px);
+  bottom: var(--owner-gap);
+  max-width: calc(100% - 2 * clamp(20px, 3vw, 40px));
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 6px;
-  width: fit-content;
-  max-width: 100%;
-  margin-bottom: 14px;
   padding: 6px 6px 6px 14px;
   border-radius: var(--radius-pill);
   background: rgba(250, 247, 242, .92);
@@ -190,6 +195,16 @@
   -webkit-backdrop-filter: blur(20px);
   color: var(--color-text);
   animation: rise .5s var(--ease-out) both;
+
+  &--above-arrows { bottom: calc(var(--owner-gap) + 44px + 12px); }   // 44px = arrow size
+  &--on-light { border: 1px solid var(--color-border); }
+}
+
+// On phones the strip spans the width, so lift the title clear of it.
+@media (max-width: 760px) {
+  .salon-hero__owner { left: clamp(20px, 3vw, 40px); justify-content: center; }
+  .salon-hero__gallery--owner .salon-hero__overlay-content { padding-bottom: calc(clamp(110px, 12vw, 130px) + 64px); }
+  .salon-hero__gallery--owner .salon-hero__placeholder { padding-bottom: calc(clamp(20px, 4.4vw, 56px) + 64px); }
 }
 
 .salon-hero__owner-badge {
@@ -222,4 +237,3 @@
   }
 }
 
-.salon-hero__placeholder .salon-hero__owner { border: 1px solid var(--color-border); }
