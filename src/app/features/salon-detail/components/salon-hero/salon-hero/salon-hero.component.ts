@@ -25,6 +25,9 @@ export class SalonHeroComponent {
   @Input({ required: true }) salon!: Salon;
   /** Owner only: shows the "Your salon · Edit info · + Procedure" strip */
   @Input() isOwner = false;
+  /** true when the signed-in user has hearted this salon */
+  @Input() isFavorite = false;
+  @Output() toggleFavorite = new EventEmitter<void>();
   @Output() editInfo = new EventEmitter<void>();
   @Output() addProcedure = new EventEmitter<void>();
 

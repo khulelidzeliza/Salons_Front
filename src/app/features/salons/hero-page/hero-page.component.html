@@ -26,7 +26,8 @@
       @for (salon of (salons$ | async) ?? []; track salon.id) {
         <app-salon-card
           [salon]="salon"
-          (toggleFavorite)="onToggleFavorite($event)">
+          [isFavorite]="favoriteIds().has(salon.id)"
+          (toggleFavorite)="onToggleFavorite(salon)">
         </app-salon-card>
       }
     </div>
@@ -38,3 +39,14 @@
     </div> -->
   }
 </section>
+
+<!-- Shown when a signed-out visitor taps ♥ -->
+<app-confirm-modal
+  [open]="showLoginRequired"
+  [title]="'header.loginRequired.title' | translate"
+  [message]="'header.loginRequired.message' | translate"
+  [confirmText]="'header.loginRequired.confirm' | translate"
+  [cancelText]="'header.loginRequired.cancel' | translate"
+  (confirmed)="goToSignIn()"
+  (cancelled)="showLoginRequired = false">
+</app-confirm-modal>

@@ -41,3 +41,17 @@ export class UpdateUser {
   static readonly type = '[User] Update User';
   constructor(public payload: IUpdateRequest) {}
 }
+
+/** Salon fields needed to show a favorite in the profile list right away */
+export interface FavoriteSalonSummary {
+  id: number;
+  englishName: string;
+  georgianName: string;
+  pictures: string[];
+  location: string;
+}
+
+export class ToggleFavorite {
+  static readonly type = '[User] Toggle Favorite';
+  constructor(public salon: FavoriteSalonSummary) {}
+}

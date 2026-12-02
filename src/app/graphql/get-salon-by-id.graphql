@@ -20,6 +20,7 @@ query getSalonById($id: Int!) {
       salonId
       masters
       procedureType
+      gender
       finishedWorks
     }
   }

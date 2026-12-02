@@ -1,9 +1,10 @@
 <article class="salon-card">
   <!-- Image -->
   <div class="salon-card__image">
-    <a class="salon-card__image-link" [routerLink]="['/salons', salon.id]">
+    <a class="salon-card__image-link" [routerLink]="['/salons', salon.id]" [attr.aria-label]="salon.englishName">
       @if (salon.pictures.length) {
-        <img class="salon-card__photo" [src]="serverUrl + salon.pictures![0]" [alt]="salon.englishName" />
+        <img class="salon-card__photo" [src]="serverUrl + salon.pictures![0]" [alt]="salon.englishName"
+          width="600" height="450" loading="lazy" decoding="async" />
       }
     </a>
 
@@ -18,9 +19,11 @@
 
     <button
       class="salon-card__fav"
-      [class.is-active]="salon.isFavoritedByCurrentUser"
+      type="button"
+      [class.is-active]="isFavorite"
+      [attr.aria-pressed]="isFavorite"
       (click)="onFavoriteClick($event)"
-      [attr.aria-label]="(salon.isFavoritedByCurrentUser ? 'salonCard.removeFavorite' : 'salonCard.addFavorite') | translate">
+      [attr.aria-label]="(isFavorite ? 'salonCard.removeFavorite' : 'salonCard.addFavorite') | translate">
       ♥
     </button>
   </div>

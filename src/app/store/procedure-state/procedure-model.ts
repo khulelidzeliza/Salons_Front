@@ -1,4 +1,4 @@
-import { ProcedureType } from '../../../generated/graphql';
+import { Genders, ProcedureType } from '../../../generated/graphql';
 
 export const PROCEDURE_TYPES: { value: ProcedureType; label: string }[] = [
   { value: 'HAIR', label: 'procedure.HAIR' },
@@ -14,8 +14,17 @@ export const PROCEDURE_TYPE_ID: Record<ProcedureType, number> = {
   HAIR: 0, NAIL: 1, BARBER: 2, COSMETIC: 3, LASER: 4, TATTOO: 5,
 };
 
+/** Who a procedure is for. OTHER = everyone. */
+export const PROCEDURE_GENDERS: { value: Genders; label: string }[] = [
+  { value: 'OTHER', label: 'audience.ALL' },
+  { value: 'FEMALE', label: 'audience.WOMEN' },
+  { value: 'MALE', label: 'audience.MEN' },
+];
+
 export interface ProcedurePayload {
   procedureType: ProcedureType;
+  /** optional — the API treats a missing value as OTHER (everyone) */
+  gender?: Genders;
   masters: string[];
   finishedWorks: File[];
 }

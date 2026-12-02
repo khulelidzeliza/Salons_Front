@@ -151,7 +151,9 @@
       "addPhotos": "Add photos",
       "addPhotosHint": "JPG or PNG",
       "addMaster": "Add master"
-    }
+    },
+    "save": "Save",
+    "saved": "Saved"
   },
   "auth": {
     "tabs": {
@@ -434,7 +436,8 @@
     "deleteSalon": "Failed to delete salon",
     "notLoggedIn": "You need to be logged in.",
     "salonNotFound": "Salon not found",
-    "saveProcedures": "Failed to save procedures"
+    "saveProcedures": "Failed to save procedures",
+    "favorite": "Couldn’t update your favorites. Please try again."
   },
   "procedureEditor": {
     "newEyebrow": "New procedure",

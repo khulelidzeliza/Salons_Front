@@ -7,7 +7,8 @@
         <img
           class="salon-hero__main-img"
           [src]="serverUrl + pictures[activeSlide]"
-          [alt]="salon.englishName" />
+          [alt]="salon.englishName"
+          fetchpriority="high" decoding="async" />
 
         <!-- Gradient overlay with title info -->
         <div class="salon-hero__overlay">
@@ -37,7 +38,7 @@
           [class.is-active]="i === activeSlide"
           (click)="setSlide(i)"
           [attr.aria-label]="'salonDetail.hero.viewImage' | translate: { n: i + 1 }">
-          <img [src]="serverUrl + pic" [alt]="'salonDetail.hero.photo' | translate: { name: salon.englishName, n: i + 1 }" />
+          <img [src]="serverUrl + pic" [alt]="'salonDetail.hero.photo' | translate: { name: salon.englishName, n: i + 1 }" width="100" height="64" loading="lazy" decoding="async" />
         </button>
       </div>
     } @else {
@@ -80,6 +81,10 @@
       </span>
     </div>
     <div class="salon-hero__info-right">
+      <button type="button" class="salon-hero__save" [class.is-active]="isFavorite"
+        [attr.aria-pressed]="isFavorite" (click)="toggleFavorite.emit()">
+        ♥ {{ (isFavorite ? 'salonDetail.saved' : 'salonDetail.save') | translate }}
+      </button>
       <span class="salon-hero__price badge">{{ budgetSigns }}</span>
       <a *ngIf="salon.instagramLink" [href]="salon.instagramLink" target="_blank" rel="noopener" class="salon-hero__social" aria-label="Instagram">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>

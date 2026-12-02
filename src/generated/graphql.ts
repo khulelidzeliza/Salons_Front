@@ -483,7 +483,7 @@ export type GetSalonByIdQueryVariables = Exact<{
 }>;
 
 
-export type GetSalonByIdQuery = { getSalonById: Array<{ id: number, englishName: string, georgianName: string, email: string | null, location: string, phoneNumber: string, workingHours: string, description: string | null, facebookLink: string | null, instagramLink: string | null, isFavoritedByCurrentUser: boolean | null, pictures: Array<string>, price: BudgetLevel, AverageRating: number | null, userId: number, procedures: Array<{ id: number, salonId: number, masters: Array<string>, procedureType: ProcedureType, finishedWorks: Array<string> }> }> };
+export type GetSalonByIdQuery = { getSalonById: Array<{ id: number, englishName: string, georgianName: string, email: string | null, location: string, phoneNumber: string, workingHours: string, description: string | null, facebookLink: string | null, instagramLink: string | null, isFavoritedByCurrentUser: boolean | null, pictures: Array<string>, price: BudgetLevel, AverageRating: number | null, userId: number, procedures: Array<{ id: number, salonId: number, masters: Array<string>, procedureType: ProcedureType, gender: Genders, finishedWorks: Array<string> }> }> };
 
 export type GetSalonsQueryVariables = Exact<{
   where?: SalonFilterInput | null | undefined;
@@ -571,6 +571,7 @@ export const GetSalonByIdDocument = gql`
       salonId
       masters
       procedureType
+      gender
       finishedWorks
     }
   }

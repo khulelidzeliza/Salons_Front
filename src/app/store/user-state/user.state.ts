@@ -3,7 +3,8 @@ import { inject, Injectable } from '@angular/core';
 import { tap, catchError } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { throwError } from 'rxjs';
-import { FetchUser, LoginUser, LogOut, RegisterUser, ResendVerificationCode, VerifyEmail, ResetPassword, ForgetPassword, UpdateUser } from './user.actions';
+import { FetchUser, LoginUser, LogOut, RegisterUser, ResendVerificationCode, VerifyEmail, ResetPassword, ForgetPassword, UpdateUser, ToggleFavorite } from './user.actions';
+import { FavoriteService } from '../../features/salons/services/favorite.service';
 import { IUserStore } from './user.model';
 import { GetUserGQL } from '../../../generated/graphql';
 import { AuthService } from '../../features/auth/services/auth.service';
@@ -26,6 +27,7 @@ export class UserState {
   private readonly router = inject(Router);
   private readonly sooner = inject(SoonerService);
   private readonly apollo = inject(Apollo);
+  private readonly favoriteService = inject(FavoriteService);
 
   ngxsOnInit(ctx: StateContext<IUserStore>) {
     const tokens = this.token.getTokens();
@@ -126,6 +128,42 @@ export class UserState {
         ctx.patchState({ loading: false, error, user: null });
         return throwError(() => error);
       })
+    );
+  }
+
+  /**
+   * Hearts a salon (or un-hearts it). The heart changes immediately; if the API fails it flips back.
+   * Afterwards the user is re-read from the server (quietly) so the profile list has the real data.
+   */
+  @Action(ToggleFavorite)
+  toggleFavorite(ctx: StateContext<IUserStore>, { salon }: ToggleFavorite) {
+    const user = ctx.getState().user;
+    if (!user) return;
+
+    const before = user.favorites ?? [];
+    const isFav = before.some(f => f.salonId === salon.id);
+    const after = isFav
+      ? before.filter(f => f.salonId !== salon.id)
+      : [{ id: -salon.id, userId: user.id, salonId: salon.id, salon: { ...salon } }, ...before];
+
+    ctx.patchState({ user: { ...user, favorites: after } });
+
+    return this.favoriteService.toggle(salon.id).pipe(
+      tap(() => {
+        this.getUserGql.fetch(undefined, { fetchPolicy: 'network-only' }).subscribe({
+          next: res => {
+            const fresh = res.data?.me?.[0];
+            if (fresh) ctx.patchState({ user: fresh });
+          },
+          error: () => { /* keep the optimistic list */ },
+        });
+      }),
+      catchError(err => {
+        const current = ctx.getState().user;
+        if (current) ctx.patchState({ user: { ...current, favorites: before } });
+        this.sooner.error('errors.favorite');
+        return throwError(() => err);
+      }),
     );
   }
 

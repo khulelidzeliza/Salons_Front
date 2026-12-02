@@ -1,7 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RevealDirective } from '../../../shared/directives/reveal.directive';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { ConfirmModalComponent } from '../../../shared/confirm-modal/confirm-modal.component';
+import { ToggleFavorite } from '../../../store/user-state/user.actions';
 import { map, switchMap, tap } from 'rxjs/operators';
 import { BehaviorSubject, combineLatest } from 'rxjs';
 import { Store } from '@ngxs/store';
@@ -35,6 +38,8 @@ type SalonProcedure = NonNullable<SalonDetail['procedures']>[number];
     SalonActionBarComponent,
     ProcedureEditorComponent,
     EditSalonModalComponent,
+    ConfirmModalComponent,
+    TranslatePipe,
   ],
   templateUrl: './salon-page.component.html',
   styleUrl: './salon-page.component.scss'
@@ -47,6 +52,30 @@ export class SalonPageComponent {
   private salonId = 0;
 
   private readonly user = this.store.selectSignal(UserSelectors.getUser);
+  private readonly router = inject(Router);
+
+  // ── Favorites ──
+  readonly favoriteIds = this.store.selectSignal(UserSelectors.favoriteSalonIds);
+  showLoginRequired = false;
+
+  onToggleFavorite(salon: SalonDetail): void {
+    if (!this.user()) {
+      this.showLoginRequired = true;
+      return;
+    }
+    this.store.dispatch(new ToggleFavorite({
+      id: Number(salon.id),
+      englishName: salon.englishName,
+      georgianName: salon.georgianName,
+      pictures: salon.pictures ?? [],
+      location: salon.location,
+    }));
+  }
+
+  goToSignIn(): void {
+    this.showLoginRequired = false;
+    this.router.navigate(['/auth/sign-in']);
+  }
 
   salon$ = this.route.paramMap.pipe(
     map(params => Number(params.get('id'))),
@@ -111,6 +140,7 @@ export class SalonPageComponent {
     this.editing = {
       id: Number(p.id),
       procedureType: p.procedureType,
+      gender: p.gender ?? 'OTHER',
       masters: [...(p.masters ?? [])],
       finishedWorks: [...(p.finishedWorks ?? [])],
     };

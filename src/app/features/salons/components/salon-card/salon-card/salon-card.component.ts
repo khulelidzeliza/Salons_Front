@@ -24,6 +24,8 @@ const BUDGET_SIGNS: Record<BudgetLevel, string> = {
 })
 export class SalonCardComponent {
   @Input({ required: true }) salon!: Salon;
+  /** true when the signed-in user has hearted this salon */
+  @Input() isFavorite = false;
   @Output() toggleFavorite = new EventEmitter<number>();
   serverUrl = env.SERVER_URL;
 

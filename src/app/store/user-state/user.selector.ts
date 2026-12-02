@@ -17,6 +17,12 @@ export class UserSelectors {
   static isAuthorized(state: IUserStore): boolean {
     return state.user !== null;
   }
+  /** ids of the salons the signed-in user has hearted */
+  @Selector([UserState])
+  static favoriteSalonIds(state: IUserStore): Set<number> {
+    return new Set((state.user?.favorites ?? []).map(f => Number(f.salonId)));
+  }
+
   @Selector([UserState])
   static getUserId(state: IUserStore): number | null {
     return state.user ? state.user.id : null;

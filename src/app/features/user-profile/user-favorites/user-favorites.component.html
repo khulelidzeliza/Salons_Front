@@ -12,11 +12,12 @@
       @for (fav of favorites(); track fav.id) {
         <a class="fav-card" [routerLink]="['/salons', fav.salon.id]">
           @if (fav.salon.pictures.length) {
-            <img class="fav-card__photo" [src]="serverUrl + fav.salon.pictures[0]" [alt]="fav.salon.englishName" />
+            <img class="fav-card__photo" [src]="serverUrl + fav.salon.pictures[0]" [alt]="fav.salon.englishName" width="600" height="450" loading="lazy" decoding="async" />
           } @else {
             <div class="fav-card__placeholder">{{ fav.salon.englishName[0] }}</div>
           }
-          <span class="fav-card__heart" aria-hidden="true">♥</span>
+          <button type="button" class="fav-card__heart" (click)="remove($event, fav.salon)"
+            [attr.aria-label]="'salonCard.removeFavorite' | translate">♥</button>
           <div class="fav-card__body">
             <p class="fav-card__location">{{ fav.salon.location }}</p>
             <h3 class="fav-card__name">{{ fav.salon.englishName }}</h3>

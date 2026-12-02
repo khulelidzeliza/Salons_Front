@@ -35,6 +35,19 @@
             </div>
           </div>
 
+          <!-- Who it's for -->
+          <div class="field section">
+            <label>{{ 'filters.for' | translate }}</label>
+            <div class="type-grid">
+              @for (g of genders; track g.value) {
+                <button type="button" class="chip type-chip" [class.is-active]="gender() === g.value"
+                  [attr.aria-pressed]="gender() === g.value" (click)="gender.set(g.value)">
+                  {{ g.label | translate }}
+                </button>
+              }
+            </div>
+          </div>
+
           <!-- Masters -->
           <div class="field section">
             <label for="pe-master">{{ 'procedureEditor.masters' | translate }}</label>

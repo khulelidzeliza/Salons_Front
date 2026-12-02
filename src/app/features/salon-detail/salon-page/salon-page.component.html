@@ -8,6 +8,8 @@
     <app-salon-hero appReveal
       [salon]="salon"
       [isOwner]="vm.owner"
+      [isFavorite]="favoriteIds().has(+salon.id)"
+      (toggleFavorite)="onToggleFavorite(salon)"
       (editInfo)="editInfoOpen = true"
       (addProcedure)="openAddProcedure()">
     </app-salon-hero>
@@ -58,6 +60,17 @@
     }
   </ng-container>
 </ng-container>
+
+<!-- Shown when a signed-out visitor taps ♥ Save -->
+<app-confirm-modal
+  [open]="showLoginRequired"
+  [title]="'header.loginRequired.title' | translate"
+  [message]="'header.loginRequired.message' | translate"
+  [confirmText]="'header.loginRequired.confirm' | translate"
+  [cancelText]="'header.loginRequired.cancel' | translate"
+  (confirmed)="goToSignIn()"
+  (cancelled)="showLoginRequired = false">
+</app-confirm-modal>
 
 <ng-template #loadingTpl>
   <div class="loading"></div>

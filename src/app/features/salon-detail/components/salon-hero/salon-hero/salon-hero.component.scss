@@ -153,6 +153,21 @@
 
   &__info-right { display: flex; align-items: center; gap: 6px; }
 
+  &__save {
+    height: 44px;
+    padding: 0 18px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: var(--fw-medium) var(--fs-sm) var(--font-body);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform .3s var(--ease-spring), background var(--dur-base) ease, color var(--dur-base) ease;
+    &:hover { border-color: var(--color-border-strong); }
+    &.is-active { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); transform: scale(1.04); }
+  }
+
   &__price.badge { background: var(--color-surface-soft); color: var(--color-secondary); padding: 10px 14px; }
 
   &__social {

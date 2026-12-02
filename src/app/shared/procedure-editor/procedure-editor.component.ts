@@ -5,8 +5,8 @@ import { FormsModule } from '@angular/forms';
 import { Store } from '@ngxs/store';
 import { finalize } from 'rxjs';
 
-import { ProcedureType } from '../../../generated/graphql';
-import { PROCEDURE_TYPES } from '../../store/procedure-state/procedure-model';
+import { Genders, ProcedureType } from '../../../generated/graphql';
+import { PROCEDURE_GENDERS, PROCEDURE_TYPES } from '../../store/procedure-state/procedure-model';
 import { ProcedureService } from '../../features/salons/services/procedure.service';
 import { UserSelectors } from '../../store/user-state/user.selector';
 import { SoonerService } from '../services/sooner.service';
@@ -16,6 +16,7 @@ import { env } from '../../../environments/environment';
 export interface EditableProcedure {
   id: number;
   procedureType: ProcedureType;
+  gender: Genders;
   masters: string[];
   finishedWorks: string[];
 }
@@ -48,8 +49,10 @@ export class ProcedureEditorComponent implements OnChanges, OnDestroy {
 
   readonly serverUrl = env.SERVER_URL;
   readonly types = PROCEDURE_TYPES;
+  readonly genders = PROCEDURE_GENDERS;
 
   readonly type = signal<ProcedureType | null>(null);
+  readonly gender = signal<Genders>('OTHER');
   readonly masters = signal<string[]>([]);
   readonly kept = signal<string[]>([]);
   readonly added = signal<NewPhoto[]>([]);
@@ -73,6 +76,7 @@ export class ProcedureEditorComponent implements OnChanges, OnDestroy {
     this.revokeAll();
     const p = this.procedure;
     this.type.set(p?.procedureType ?? this.firstFreeType());
+    this.gender.set(p?.gender ?? 'OTHER');
     this.masters.set([...(p?.masters ?? [])]);
     this.kept.set([...(p?.finishedWorks ?? [])]);
     this.added.set([]);
@@ -146,12 +150,14 @@ export class ProcedureEditorComponent implements OnChanges, OnDestroy {
       ? this.service.updateProcedure({
           procedureId: this.procedure.id,
           procedureType: type,
+          gender: this.gender(),
           masters: this.masters(),
           keepFinishedWorks: this.kept(),
           newFinishedWorks: newFiles,
         })
       : this.service.addProcedure(this.salonId, Number(this.store.selectSnapshot(UserSelectors.getUser)?.id), {
           procedureType: type,
+          gender: this.gender(),
           masters: this.masters(),
           finishedWorks: newFiles,
         });
