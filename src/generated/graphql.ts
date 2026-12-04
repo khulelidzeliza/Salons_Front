@@ -476,7 +476,7 @@ export type UserFilterInput = {
 export type GetUserQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetUserQuery = { me: Array<{ id: number, userName: string, email: string, role: Roles, phoneNumber: string | null, createdAt: string, updatedAt: string, city: string | null, age: number, favorites: Array<{ id: number, userId: number, salonId: number, salon: { id: number, englishName: string, georgianName: string, pictures: Array<string>, location: string } }>, salons: Array<{ id: number, englishName: string, georgianName: string, isFavoritedByCurrentUser: boolean | null, pictures: Array<string> }>, reviews: Array<{ id: number, star: Star, createdAt: string, comment: string | null }> }> };
+export type GetUserQuery = { me: Array<{ id: number, userName: string, email: string | null, role: Roles, phoneNumber: string | null, createdAt: string, updatedAt: string, city: string | null, age: number | null, favorites: Array<{ id: number, userId: number, salonId: number, salon: { id: number, englishName: string, georgianName: string, pictures: Array<string>, location: string } }>, salons: Array<{ id: number, englishName: string, georgianName: string, isFavoritedByCurrentUser: boolean | null, pictures: Array<string> }>, reviews: Array<{ id: number, star: Star, createdAt: string, comment: string | null }> }> };
 
 export type GetSalonByIdQueryVariables = Exact<{
   id: number;
