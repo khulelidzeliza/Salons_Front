@@ -1,0 +1,34 @@
+query getMasterById($id: Int!) {
+  getMasterById(id: $id) {
+    id
+    userId
+    createdAt
+    user {
+      id
+      userName
+      profilePicture
+      city
+    }
+    bio
+    yearsOfExperience
+    specialties
+    instagramLink
+    isOpenToWork
+    workPlaces {
+      id
+      salonId
+      salonName
+      position
+      startDate
+      endDate
+      isCurrent
+    }
+    works {
+      id
+      procedureType
+      pictures
+      salonId
+      createdAt
+    }
+  }
+}

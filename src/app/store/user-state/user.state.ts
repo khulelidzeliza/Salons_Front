@@ -2,8 +2,8 @@ import { Action, State, StateContext } from '@ngxs/store';
 import { inject, Injectable } from '@angular/core';
 import { tap, catchError } from 'rxjs/operators';
 import { Router } from '@angular/router';
-import { throwError } from 'rxjs';
-import { FetchUser, LoginUser, LogOut, RegisterUser, ResendVerificationCode, VerifyEmail, ResetPassword, ForgetPassword, UpdateUser, ToggleFavorite } from './user.actions';
+import { of, throwError } from 'rxjs';
+import { FetchUser, LoginUser, LogOut, RegisterUser, ResendVerificationCode, VerifyEmail, ResetPassword, ForgetPassword, UpdateUser, ToggleFavorite, RefreshUser } from './user.actions';
 import { FavoriteService } from '../../features/salons/services/favorite.service';
 import { IUserStore } from './user.model';
 import { GetUserGQL } from '../../../generated/graphql';
@@ -135,6 +135,17 @@ export class UserState {
    * Hearts a salon (or un-hearts it). The heart changes immediately; if the API fails it flips back.
    * Afterwards the user is re-read from the server (quietly) so the profile list has the real data.
    */
+  @Action(RefreshUser)
+  refreshUser(ctx: StateContext<IUserStore>) {
+    return this.getUserGql.fetch(undefined, { fetchPolicy: 'network-only' }).pipe(
+      tap(res => {
+        const fresh = res.data?.me?.[0];
+        if (fresh) ctx.patchState({ user: fresh });
+      }),
+      catchError(() => of(null)),
+    );
+  }
+
   @Action(ToggleFavorite)
   toggleFavorite(ctx: StateContext<IUserStore>, { salon }: ToggleFavorite) {
     const user = ctx.getState().user;

@@ -55,3 +55,9 @@ export class ToggleFavorite {
   static readonly type = '[User] Toggle Favorite';
   constructor(public salon: FavoriteSalonSummary) {}
 }
+
+
+/** Re-reads the signed-in user from the API quietly (no spinner), e.g. after editing the master profile */
+export class RefreshUser {
+  static readonly type = '[User] Refresh';
+}

@@ -22,7 +22,13 @@
           </button>
         }
         <a routerLink="/profile" class="site-header__account">
-          <span class="site-header__avatar">{{ initials() }}</span>
+          <span class="site-header__avatar">
+            @if (u.profilePicture) {
+              <img [src]="serverUrl + u.profilePicture" alt="" width="36" height="36" />
+            } @else {
+              {{ initials() }}
+            }
+          </span>
           <span class="site-header__username">{{ u.userName }}</span>
         </a>
         <button type="button" class="btn-icon site-header__icon site-header__logout" (click)="showLogoutConfirm = true" [attr.aria-label]="'header.logOut' | translate">

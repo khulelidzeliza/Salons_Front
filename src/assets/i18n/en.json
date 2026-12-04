@@ -153,7 +153,13 @@
       "addMaster": "Add master"
     },
     "save": "Save",
-    "saved": "Saved"
+    "saved": "Saved",
+    "team": {
+      "eyebrow": "The team",
+      "title": "Meet the",
+      "titleEm": "masters",
+      "profile": "View profile"
+    }
   },
   "auth": {
     "tabs": {
@@ -276,7 +282,8 @@
       "memberSince": "Member since {{year}}",
       "salons": "Salons",
       "favorites": "Favorites",
-      "reviews": "Reviews"
+      "reviews": "Reviews",
+      "masterAccount": "Master account"
     },
     "details": {
       "eyebrow": "Account",
@@ -295,7 +302,8 @@
       "organizer": "Organizer",
       "client": "Client",
       "cancel": "Cancel",
-      "save": "Save changes"
+      "save": "Save changes",
+      "master": "Master"
     },
     "favorites": {
       "eyebrow": "Saved",
@@ -324,6 +332,15 @@
         "confirm": "Delete",
         "cancel": "Keep it"
       }
+    },
+    "photo": {
+      "change": "Change photo",
+      "remove": "Remove photo",
+      "updated": "Your photo was updated.",
+      "removed": "Your photo was removed.",
+      "failed": "Couldn’t update your photo. Please try again.",
+      "wrongType": "Please choose a JPG, PNG or WebP photo.",
+      "tooBig": "The photo must be under 5 MB."
     }
   },
   "addSalon": {
@@ -489,5 +506,85 @@
     "deleteMessage": "Your rating and comment will be removed from this salon.",
     "loginTitle": "Sign in to write a review",
     "loginMessage": "Create a free account or sign in to rate salons and share your experience."
+  },
+  "master": {
+    "eyebrow": "Master profile",
+    "title": "Your master profile",
+    "viewPublic": "View public page",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteMessage": "This can’t be undone.",
+    "cta": {
+      "title": "Are you a master?",
+      "text": "Create a public profile: your specialties, where you work and photos of your work. Salons and clients will be able to find you.",
+      "button": "Become a master"
+    },
+    "about": {
+      "title": "About you",
+      "bio": "Bio",
+      "bioPlaceholder": "A few words about you and your style…",
+      "years": "Years of experience",
+      "specialties": "What you do",
+      "openToWork": "I’m open to new job offers"
+    },
+    "places": {
+      "title": "Work history",
+      "add": "Add workplace",
+      "salon": "Salon",
+      "otherSalon": "Another salon (not on the site)",
+      "salonName": "Salon name",
+      "position": "Position",
+      "positionPlaceholder": "e.g. Senior colourist",
+      "start": "Started",
+      "end": "Finished",
+      "current": "I work here now",
+      "now": "now",
+      "empty": "No workplaces yet.",
+      "nameRequired": "Enter the salon’s name.",
+      "startRequired": "Choose when you started.",
+      "startFuture": "The start date can’t be in the future.",
+      "endBeforeStart": "The end date can’t be before the start date.",
+      "deleteTitle": "Delete this workplace?"
+    },
+    "works": {
+      "title": "Portfolio",
+      "add": "Add work",
+      "type": "Procedure",
+      "salon": "Done at (optional)",
+      "noSalon": "—",
+      "photos": "Photos (up to {{max}})",
+      "cover": "Cover",
+      "addPhotos": "Add photos",
+      "save": "Upload",
+      "uploading": "Uploading…",
+      "empty": "No works yet — add photos of your best results.",
+      "badFiles": "Some files were skipped: only JPG, PNG or WebP under 10 MB.",
+      "deleteTitle": "Delete this work and its photos?"
+    },
+    "toast": {
+      "created": "Your master profile is ready — tell clients about yourself.",
+      "saved": "Saved.",
+      "workAdded": "Your work was added.",
+      "deleted": "Deleted.",
+      "failed": "Something went wrong. Please try again."
+    },
+    "page": {
+      "notFound": "This master profile doesn’t exist.",
+      "backHome": "Back to salons",
+      "badge": "Master",
+      "openToWork": "Open to work",
+      "years": "{{n}} yrs experience",
+      "worksAt": "Works at",
+      "aboutEyebrow": "About",
+      "aboutTitle": "In their",
+      "aboutEm": "words",
+      "worksEyebrow": "Portfolio",
+      "worksTitle": "Recent",
+      "worksEm": "work",
+      "noWorks": "No photos yet.",
+      "historyEyebrow": "Experience",
+      "historyTitle": "Work",
+      "historyEm": "history"
+    }
   }
 }

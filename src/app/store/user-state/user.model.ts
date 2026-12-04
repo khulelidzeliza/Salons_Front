@@ -12,5 +12,6 @@ export interface IUserStore{
 export enum UserRole {
   User = 'USER',
   Organizator = 'ORGANIZATOR',
-  Admin = 'ADMIN'
+  Admin = 'ADMIN',
+  Master = 'MASTER'
 }

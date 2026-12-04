@@ -1,0 +1,253 @@
+<section class="master">
+  @if (profile(); as p) {
+    <header class="master__head">
+      <div>
+        <p class="master__eyebrow">{{ 'master.eyebrow' | translate }}</p>
+        <h2 class="master__title">{{ 'master.title' | translate }}</h2>
+      </div>
+      <a class="master__public" [routerLink]="['/masters', p.id]">{{ 'master.viewPublic' | translate }} →</a>
+    </header>
+
+    <!-- About -->
+    <div class="surface master__card">
+      <h3 class="master__card-title">{{ 'master.about.title' | translate }}</h3>
+
+      <label class="master__label" for="m-bio">{{ 'master.about.bio' | translate }}</label>
+      <textarea id="m-bio" class="master__textarea" rows="4" maxlength="2000"
+        [value]="bio()" (input)="bio.set(value($event))"
+        [placeholder]="'master.about.bioPlaceholder' | translate"></textarea>
+
+      <div class="master__row">
+        <div class="master__col">
+          <label class="master__label" for="m-years">{{ 'master.about.years' | translate }}</label>
+          <input id="m-years" class="field__input" type="number" min="0" max="70" inputmode="numeric"
+            [value]="years()" (input)="years.set(+value($event))" />
+        </div>
+        <div class="master__col master__col--wide">
+          <label class="master__label" for="m-ig">Instagram</label>
+          <input id="m-ig" class="field__input" type="url" maxlength="255" placeholder="https://instagram.com/…"
+            [value]="instagram()" (input)="instagram.set(value($event))" />
+        </div>
+      </div>
+
+      <span class="master__label">{{ 'master.about.specialties' | translate }}</span>
+      <div class="master__chips">
+        @for (t of types; track t.value) {
+          <button type="button" class="chip" [class.is-active]="specialties().includes(t.value)"
+            [attr.aria-pressed]="specialties().includes(t.value)" (click)="toggleSpecialty(t.value)">
+            {{ t.label | translate }}
+          </button>
+        }
+      </div>
+
+      <label class="master__switch">
+        <input type="checkbox" [checked]="openToWork()" (change)="openToWork.set(!openToWork())" />
+        <span>{{ 'master.about.openToWork' | translate }}</span>
+      </label>
+
+      <div class="master__actions">
+        <button type="button" class="btn btn-primary btn--sm" (click)="saveAbout()" [disabled]="busy()">
+          {{ (busy() ? 'common.saving' : 'common.saveChanges') | translate }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Work history -->
+    <div class="surface master__card">
+      <div class="master__card-head">
+        <h3 class="master__card-title">{{ 'master.places.title' | translate }}</h3>
+        @if (!placeFormOpen()) {
+          <button type="button" class="btn btn-secondary btn--sm" (click)="openPlaceForm()">＋ {{ 'master.places.add' | translate }}</button>
+        }
+      </div>
+
+      @if (placeFormOpen()) {
+        <div class="master__form">
+          <div class="master__row">
+            <div class="master__col master__col--wide">
+              <label class="master__label" for="p-salon">{{ 'master.places.salon' | translate }}</label>
+              <select id="p-salon" class="field__input" [value]="placeSalon()" (change)="placeSalon.set(value($event))">
+                <option [value]="OTHER">{{ 'master.places.otherSalon' | translate }}</option>
+                @for (s of salons(); track s.id) {
+                  <option [value]="'' + s.id" [selected]="placeSalon() === '' + s.id">{{ s.name }}</option>
+                }
+              </select>
+            </div>
+            @if (placeSalon() === OTHER) {
+              <div class="master__col master__col--wide">
+                <label class="master__label" for="p-name">{{ 'master.places.salonName' | translate }}</label>
+                <input id="p-name" class="field__input" type="text" maxlength="120"
+                  [value]="placeName()" (input)="placeName.set(value($event))" />
+              </div>
+            }
+          </div>
+
+          <label class="master__label" for="p-pos">{{ 'master.places.position' | translate }}</label>
+          <input id="p-pos" class="field__input" type="text" maxlength="120"
+            [placeholder]="'master.places.positionPlaceholder' | translate"
+            [value]="placePosition()" (input)="placePosition.set(value($event))" />
+
+          <div class="master__row">
+            <div class="master__col">
+              <label class="master__label" for="p-start">{{ 'master.places.start' | translate }}</label>
+              <input id="p-start" class="field__input" type="date" [max]="today"
+                [value]="placeStart()" (input)="placeStart.set(value($event))" />
+            </div>
+            @if (!placeCurrent()) {
+              <div class="master__col">
+                <label class="master__label" for="p-end">{{ 'master.places.end' | translate }}</label>
+                <input id="p-end" class="field__input" type="date" [min]="placeStart()" [max]="today"
+                  [value]="placeEnd()" (input)="placeEnd.set(value($event))" />
+              </div>
+            }
+          </div>
+
+          <label class="master__switch">
+            <input type="checkbox" [checked]="placeCurrent()" (change)="placeCurrent.set(!placeCurrent())" />
+            <span>{{ 'master.places.current' | translate }}</span>
+          </label>
+
+          @if (placeError(); as e) { <p class="master__error">{{ e | translate }}</p> }
+
+          <div class="master__actions">
+            <button type="button" class="btn btn-secondary btn--sm" (click)="placeFormOpen.set(false)" [disabled]="busy()">{{ 'common.cancel' | translate }}</button>
+            <button type="button" class="btn btn-primary btn--sm" (click)="savePlace()" [disabled]="busy() || !!placeError()">
+              {{ (busy() ? 'common.saving' : 'common.saveChanges') | translate }}
+            </button>
+          </div>
+        </div>
+      }
+
+      @if (sortedPlaces().length) {
+        <ul class="places">
+          @for (w of sortedPlaces(); track w.id) {
+            <li class="places__item">
+              <span class="places__dot" [class.is-current]="w.isCurrent" aria-hidden="true"></span>
+              <div class="places__body">
+                <div class="places__name">
+                  @if (w.salonId) {
+                    <a [routerLink]="['/salons', w.salonId]">{{ w.salonName }}</a>
+                  } @else {
+                    {{ w.salonName }}
+                  }
+                  @if (w.isCurrent) { <span class="places__now">{{ 'master.places.now' | translate }}</span> }
+                </div>
+                <div class="places__meta">
+                  @if (w.position) { {{ w.position }} · }{{ period(w) }}
+                </div>
+              </div>
+              <div class="places__tools">
+                <button type="button" class="master__link" (click)="openPlaceForm(w)">{{ 'master.edit' | translate }}</button>
+                <button type="button" class="master__link master__link--danger" (click)="pendingDelete.set({ kind: 'place', id: w.id })">{{ 'master.delete' | translate }}</button>
+              </div>
+            </li>
+          }
+        </ul>
+      } @else if (!placeFormOpen()) {
+        <p class="master__empty">{{ 'master.places.empty' | translate }}</p>
+      }
+    </div>
+
+    <!-- Portfolio -->
+    <div class="surface master__card">
+      <div class="master__card-head">
+        <h3 class="master__card-title">{{ 'master.works.title' | translate }}</h3>
+        @if (!workFormOpen()) {
+          <button type="button" class="btn btn-secondary btn--sm" (click)="openWorkForm()">＋ {{ 'master.works.add' | translate }}</button>
+        }
+      </div>
+
+      @if (workFormOpen()) {
+        <div class="master__form">
+          <div class="master__row">
+            <div class="master__col">
+              <label class="master__label" for="w-type">{{ 'master.works.type' | translate }}</label>
+              <select id="w-type" class="field__input" (change)="workType.set($any(value($event)))">
+                @for (t of types; track t.value) {
+                  <option [value]="t.value" [selected]="workType() === t.value">{{ t.label | translate }}</option>
+                }
+              </select>
+            </div>
+            <div class="master__col master__col--wide">
+              <label class="master__label" for="w-salon">{{ 'master.works.salon' | translate }}</label>
+              <select id="w-salon" class="field__input" (change)="workSalon.set(value($event))">
+                <option value="" [selected]="!workSalon()">{{ 'master.works.noSalon' | translate }}</option>
+                @for (s of salons(); track s.id) {
+                  <option [value]="'' + s.id" [selected]="workSalon() === '' + s.id">{{ s.name }}</option>
+                }
+              </select>
+            </div>
+          </div>
+
+          <span class="master__label">{{ 'master.works.photos' | translate: { max: maxPhotos } }}</span>
+          <div class="works-picker">
+            @for (f of workFiles(); track f.url; let i = $index) {
+              <div class="works-picker__item">
+                <img [src]="f.url" alt="" />
+                @if (i === 0) { <span class="works-picker__cover">{{ 'master.works.cover' | translate }}</span> }
+                <button type="button" class="works-picker__remove" (click)="removeFile(i)" [attr.aria-label]="'master.delete' | translate">✕</button>
+              </div>
+            }
+            @if (workFiles().length < maxPhotos) {
+              <label class="works-picker__add">
+                <input type="file" multiple accept="image/jpeg,image/png,image/webp" hidden (change)="onWorkFiles($event)" />
+                <span>＋</span>{{ 'master.works.addPhotos' | translate }}
+              </label>
+            }
+          </div>
+
+          <div class="master__actions">
+            <button type="button" class="btn btn-secondary btn--sm" (click)="closeWorkForm()" [disabled]="busy()">{{ 'common.cancel' | translate }}</button>
+            <button type="button" class="btn btn-primary btn--sm" (click)="saveWork()" [disabled]="busy() || !workFiles().length">
+              {{ (busy() ? 'master.works.uploading' : 'master.works.save') | translate }}
+            </button>
+          </div>
+        </div>
+      }
+
+      @if (works().length) {
+        <div class="works">
+          @for (w of works(); track w.id) {
+            <figure class="works__item">
+              @if (w.pictures.length) {
+                <img [src]="serverUrl + w.pictures[0]" [alt]="('procedure.' + w.procedureType) | translate" loading="lazy" decoding="async" width="300" height="300" />
+              }
+              <figcaption class="works__caption">
+                <span>{{ ('procedure.' + w.procedureType) | translate }}</span>
+                @if (w.pictures.length > 1) { <span class="works__count">{{ w.pictures.length }} 📷</span> }
+              </figcaption>
+              <button type="button" class="works__remove" (click)="pendingDelete.set({ kind: 'work', id: w.id })"
+                [attr.aria-label]="'master.delete' | translate">✕</button>
+            </figure>
+          }
+        </div>
+      } @else if (!workFormOpen()) {
+        <p class="master__empty">{{ 'master.works.empty' | translate }}</p>
+      }
+    </div>
+
+    <app-confirm-modal
+      [open]="!!pendingDelete()"
+      variant="danger"
+      [loading]="busy()"
+      [title]="(pendingDelete()?.kind === 'work' ? 'master.works.deleteTitle' : 'master.places.deleteTitle') | translate"
+      [message]="'master.deleteMessage' | translate"
+      [confirmText]="'master.delete' | translate"
+      [cancelText]="'common.keepIt' | translate"
+      (confirmed)="confirmDelete()"
+      (cancelled)="pendingDelete.set(null)">
+    </app-confirm-modal>
+  } @else {
+    <!-- Not a master yet -->
+    <div class="master__cta">
+      <div>
+        <p class="master__eyebrow">{{ 'master.eyebrow' | translate }}</p>
+        <h2 class="master__title">{{ 'master.cta.title' | translate }}</h2>
+        <p class="master__cta-text">{{ 'master.cta.text' | translate }}</p>
+      </div>
+      <button type="button" class="btn btn-primary" (click)="becomeMaster()" [disabled]="busy()">
+        {{ (busy() ? 'common.pleaseWait' : 'master.cta.button') | translate }}
+      </button>
+    </div>
+  }
+</section>

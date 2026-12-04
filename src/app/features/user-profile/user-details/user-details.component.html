@@ -89,8 +89,7 @@
         <div class="field__icon"><lucide-icon [img]="ShieldIcon" [size]="18"></lucide-icon></div>
         <div class="field__body">
           <label class="field__label">{{ 'profile.details.accountType' | translate }}</label>
-          <div class="field__static">{{ (user()?.role === 'ORGANIZATOR' ? 'profile.details.organizer' :
-            'profile.details.client') | translate }}</div>
+          <div class="field__static">{{ (user()?.role === 'ORGANIZATOR' ? 'profile.details.organizer' : user()?.role === 'MASTER' ? 'profile.details.master' : 'profile.details.client') | translate }}</div>
         </div>
       </div>
 

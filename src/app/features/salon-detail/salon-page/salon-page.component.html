@@ -36,6 +36,8 @@
       (add)="openEditProcedure(vm.procedures)">
     </app-salon-masters>
 
+    <app-salon-team appReveal [team]="salon.team"></app-salon-team>
+
     <app-salon-reviews appReveal
       [salonId]="+salon.id"
       [salonName]="salon.englishName"

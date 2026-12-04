@@ -1,0 +1,36 @@
+@if (members().length) {
+  <section class="team">
+    <header class="section-header">
+      <p class="section-header__eyebrow">{{ 'salonDetail.team.eyebrow' | translate }}</p>
+      <h2>{{ 'salonDetail.team.title' | translate }} <em>{{ 'salonDetail.team.titleEm' | translate }}</em></h2>
+    </header>
+
+    <div class="team__grid">
+      @for (m of members(); track m.id) {
+        <a class="member" [routerLink]="['/masters', m.masterProfile.id]">
+          <div class="member__photo">
+            @if (m.masterProfile.user.profilePicture) {
+              <img [src]="serverUrl + m.masterProfile.user.profilePicture" [alt]="m.masterProfile.user.userName"
+                loading="lazy" decoding="async" width="300" height="300" />
+            } @else {
+              <span>{{ initials(m.masterProfile.user.userName) }}</span>
+            }
+          </div>
+          <div class="member__body">
+            <div class="member__name">{{ m.masterProfile.user.userName }}</div>
+            @if (m.position) { <div class="member__role">{{ m.position }}</div> }
+            <div class="member__meta">
+              @if (m.masterProfile.yearsOfExperience) {
+                {{ 'master.page.years' | translate: { n: m.masterProfile.yearsOfExperience } }}
+              }
+              @for (s of m.masterProfile.specialties; track s; let first = $first) {
+                @if (!first || m.masterProfile.yearsOfExperience) { · }{{ ('procedure.' + s) | translate }}
+              }
+            </div>
+            <span class="member__link">{{ 'salonDetail.team.profile' | translate }} →</span>
+          </div>
+        </a>
+      }
+    </div>
+  </section>
+}

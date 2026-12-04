@@ -23,6 +23,21 @@ query getSalonById($id: Int!) {
       gender
       finishedWorks
     }
+    team {
+      id
+      position
+      isCurrent
+      masterProfile {
+        id
+        specialties
+        yearsOfExperience
+        user {
+          id
+          userName
+          profilePicture
+        }
+      }
+    }
     reviews {
       id
       star

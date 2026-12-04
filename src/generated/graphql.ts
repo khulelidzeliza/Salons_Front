@@ -387,6 +387,7 @@ export type ReviewFilterInput = {
 
 export type Roles =
   | 'ADMIN'
+  | 'MASTER'
   | 'ORGANIZATOR'
   | 'USER';
 
@@ -476,14 +477,21 @@ export type UserFilterInput = {
 export type GetUserQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetUserQuery = { me: Array<{ id: number, userName: string, email: string | null, role: Roles, phoneNumber: string | null, createdAt: string, updatedAt: string, city: string | null, age: number | null, favorites: Array<{ id: number, userId: number, salonId: number, salon: { id: number, englishName: string, georgianName: string, pictures: Array<string>, location: string } }>, salons: Array<{ id: number, englishName: string, georgianName: string, isFavoritedByCurrentUser: boolean | null, pictures: Array<string> }>, reviews: Array<{ id: number, star: Star, createdAt: string, comment: string | null }> }> };
+export type GetUserQuery = { me: Array<{ id: number, userName: string, email: string | null, role: Roles, phoneNumber: string | null, createdAt: string, updatedAt: string, city: string | null, age: number | null, profilePicture: string | null, masterProfile: { id: number, bio: string | null, yearsOfExperience: number, specialties: Array<ProcedureType>, instagramLink: string | null, isOpenToWork: boolean, workPlaces: Array<{ id: number, salonId: number | null, salonName: string, position: string | null, startDate: string, endDate: string | null, isCurrent: boolean }>, works: Array<{ id: number, procedureType: ProcedureType, pictures: Array<string>, salonId: number | null, createdAt: string }> } | null, favorites: Array<{ id: number, userId: number, salonId: number, salon: { id: number, englishName: string, georgianName: string, pictures: Array<string>, location: string } }>, salons: Array<{ id: number, englishName: string, georgianName: string, isFavoritedByCurrentUser: boolean | null, pictures: Array<string> }>, reviews: Array<{ id: number, star: Star, createdAt: string, comment: string | null }> }> };
+
+export type GetMasterByIdQueryVariables = Exact<{
+  id: Scalars['Int']['input'];
+}>;
+
+
+export type GetMasterByIdQuery = { getMasterById: Array<{ id: number, userId: number, createdAt: string, bio: string | null, yearsOfExperience: number, specialties: Array<ProcedureType>, instagramLink: string | null, isOpenToWork: boolean, user: { id: number, userName: string, profilePicture: string | null, city: string | null }, workPlaces: Array<{ id: number, salonId: number | null, salonName: string, position: string | null, startDate: string, endDate: string | null, isCurrent: boolean }>, works: Array<{ id: number, procedureType: ProcedureType, pictures: Array<string>, salonId: number | null, createdAt: string }> }> };
 
 export type GetSalonByIdQueryVariables = Exact<{
   id: number;
 }>;
 
 
-export type GetSalonByIdQuery = { getSalonById: Array<{ id: number, englishName: string, georgianName: string, email: string | null, location: string, phoneNumber: string, workingHours: string, description: string | null, facebookLink: string | null, instagramLink: string | null, isFavoritedByCurrentUser: boolean | null, pictures: Array<string>, price: BudgetLevel, AverageRating: number | null, userId: number, procedures: Array<{ id: number, salonId: number, masters: Array<string>, procedureType: ProcedureType, gender: Genders, finishedWorks: Array<string> }>, reviews: Array<{ id: number, star: Star, comment: string | null, authorName: string, userId: number, createdAt: string }> }> };
+export type GetSalonByIdQuery = { getSalonById: Array<{ id: number, englishName: string, georgianName: string, email: string | null, location: string, phoneNumber: string, workingHours: string, description: string | null, facebookLink: string | null, instagramLink: string | null, isFavoritedByCurrentUser: boolean | null, pictures: Array<string>, price: BudgetLevel, AverageRating: number | null, userId: number, procedures: Array<{ id: number, salonId: number, masters: Array<string>, procedureType: ProcedureType, gender: Genders, finishedWorks: Array<string> }>, team: Array<{ id: number, position: string | null, isCurrent: boolean, masterProfile: { id: number, specialties: Array<ProcedureType>, yearsOfExperience: number, user: { id: number, userName: string, profilePicture: string | null } } }>, reviews: Array<{ id: number, star: Star, comment: string | null, authorName: string, userId: number, createdAt: string }> }> };
 
 export type GetSalonsQueryVariables = Exact<{
   where?: SalonFilterInput | null | undefined;
@@ -509,6 +517,31 @@ export const GetUserDocument = gql`
     updatedAt
     city
     age
+    profilePicture
+    masterProfile {
+      id
+      bio
+      yearsOfExperience
+      specialties
+      instagramLink
+      isOpenToWork
+      workPlaces {
+        id
+        salonId
+        salonName
+        position
+        startDate
+        endDate
+        isCurrent
+      }
+      works {
+        id
+        procedureType
+        pictures
+        salonId
+        createdAt
+      }
+    }
     favorites {
       id
       userId
@@ -548,6 +581,53 @@ export const GetUserDocument = gql`
       super(apollo);
     }
   }
+export const GetMasterByIdDocument = gql`
+    query getMasterById($id: Int!) {
+  getMasterById(id: $id) {
+    id
+    userId
+    createdAt
+    user {
+      id
+      userName
+      profilePicture
+      city
+    }
+    bio
+    yearsOfExperience
+    specialties
+    instagramLink
+    isOpenToWork
+    workPlaces {
+      id
+      salonId
+      salonName
+      position
+      startDate
+      endDate
+      isCurrent
+    }
+    works {
+      id
+      procedureType
+      pictures
+      salonId
+      createdAt
+    }
+  }
+}
+    `;
+
+  @Injectable({
+    providedIn: 'root'
+  })
+  export class GetMasterByIdGQL extends Apollo.Query<GetMasterByIdQuery, GetMasterByIdQueryVariables> {
+    document = GetMasterByIdDocument;
+    
+    constructor(apollo: Apollo.Apollo) {
+      super(apollo);
+    }
+  }
 export const GetSalonByIdDocument = gql`
     query getSalonById($id: Int!) {
   getSalonById(id: $id) {
@@ -573,6 +653,21 @@ export const GetSalonByIdDocument = gql`
       procedureType
       gender
       finishedWorks
+    }
+    team {
+      id
+      position
+      isCurrent
+      masterProfile {
+        id
+        specialties
+        yearsOfExperience
+        user {
+          id
+          userName
+          profilePicture
+        }
+      }
     }
     reviews {
       id

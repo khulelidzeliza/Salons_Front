@@ -7,12 +7,19 @@
     </aside>
 
     <div class="profile__main">
+      @if (displayRole() === UserRole.Master) {
+        <app-user-master id="master"></app-user-master>
+      }
       @if (displayRole() === UserRole.Organizator) {
         <app-user-salons></app-user-salons>
       }
-      @if (displayRole() === UserRole.User) {
+      @if (displayRole() === UserRole.User || displayRole() === UserRole.Master) {
         <app-user-favorites id="favorites"></app-user-favorites>
         <app-user-reviews></app-user-reviews>
+      }
+      <!-- Everyone else can become a master (organizers/admins keep their role and just get a profile) -->
+      @if (displayRole() !== UserRole.Master) {
+        <app-user-master id="master"></app-user-master>
       }
     </div>
   </div>

@@ -1,0 +1,143 @@
+@switch (state().status) {
+  @case ('loading') {
+    <div class="master-loading" aria-busy="true"></div>
+  }
+  @case ('missing') {
+    <section class="master-missing">
+      <h1>{{ 'master.page.notFound' | translate }}</h1>
+      <a routerLink="/" class="btn btn-primary">{{ 'master.page.backHome' | translate }}</a>
+    </section>
+  }
+  @case ('ready') {
+    @if (master(); as m) {
+      <!-- Hero -->
+      <section class="mp-hero" appReveal>
+        <div class="mp-hero__identity">
+          <div class="mp-hero__avatar">
+            @if (m.user.profilePicture) {
+              <img [src]="serverUrl + m.user.profilePicture" [alt]="m.user.userName" width="160" height="160" fetchpriority="high" />
+            } @else {
+              <span>{{ initials() }}</span>
+            }
+          </div>
+          <div class="mp-hero__info">
+            <div class="mp-hero__badges">
+              <span class="badge">{{ 'master.page.badge' | translate }}</span>
+              @if (m.isOpenToWork) { <span class="badge badge--success">● {{ 'master.page.openToWork' | translate }}</span> }
+            </div>
+            <h1 class="mp-hero__name">{{ m.user.userName }}</h1>
+            <p class="mp-hero__meta">
+              @if (m.yearsOfExperience) { {{ 'master.page.years' | translate: { n: m.yearsOfExperience } }} }
+              @if (m.yearsOfExperience && m.user.city) { · }
+              @if (m.user.city) { {{ m.user.city }} }
+            </p>
+            @if (m.specialties.length) {
+              <div class="mp-hero__chips">
+                @for (s of m.specialties; track s) { <span class="mp-hero__chip">{{ ('procedure.' + s) | translate }}</span> }
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="mp-hero__side">
+          @for (p of current(); track p.id) {
+            <div class="mp-hero__work">
+              <span class="mp-hero__work-label">{{ 'master.page.worksAt' | translate }}</span>
+              @if (p.salonId) {
+                <a [routerLink]="['/salons', p.salonId]">{{ p.salonName }} →</a>
+              } @else {
+                <span>{{ p.salonName }}</span>
+              }
+              @if (p.position) { <span class="mp-hero__work-pos">{{ p.position }}</span> }
+            </div>
+          }
+          @if (m.instagramLink) {
+            <a class="btn btn-light btn--sm" [href]="m.instagramLink" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          }
+        </div>
+      </section>
+
+      <div class="mp-body">
+        <!-- About -->
+        @if (m.bio) {
+          <section class="mp-section" appReveal>
+            <header class="section-header">
+              <p class="section-header__eyebrow">{{ 'master.page.aboutEyebrow' | translate }}</p>
+              <h2>{{ 'master.page.aboutTitle' | translate }} <em>{{ 'master.page.aboutEm' | translate }}</em></h2>
+            </header>
+            <p class="mp-bio">{{ m.bio }}</p>
+          </section>
+        }
+
+        <!-- Portfolio -->
+        <section class="mp-section" appReveal>
+          <header class="section-header mp-section__head">
+            <div>
+              <p class="section-header__eyebrow">{{ 'master.page.worksEyebrow' | translate }}</p>
+              <h2>{{ 'master.page.worksTitle' | translate }} <em>{{ 'master.page.worksEm' | translate }}</em></h2>
+            </div>
+            @if (photoTypes().length > 1) {
+              <div class="mp-tabs" role="tablist">
+                <button type="button" class="chip" [class.is-active]="!filter()" (click)="filter.set(null)">{{ 'procedure.ALL' | translate }}</button>
+                @for (t of photoTypes(); track t) {
+                  <button type="button" class="chip" [class.is-active]="filter() === t" (click)="filter.set(t)">{{ ('procedure.' + t) | translate }}</button>
+                }
+              </div>
+            }
+          </header>
+
+          @if (shown().length) {
+            <div class="mp-grid">
+              @for (p of shown(); track p.src; let i = $index) {
+                <button type="button" class="mp-grid__item" (click)="open.set(i)" [attr.aria-label]="('procedure.' + p.type) | translate">
+                  <img [src]="serverUrl + p.src" [alt]="('procedure.' + p.type) | translate" loading="lazy" decoding="async" width="400" height="500" />
+                  <span class="mp-grid__tag">{{ ('procedure.' + p.type) | translate }}</span>
+                </button>
+              }
+            </div>
+          } @else {
+            <p class="mp-empty">{{ 'master.page.noWorks' | translate }}</p>
+          }
+        </section>
+
+        <!-- Work history -->
+        @if (places().length) {
+          <section class="mp-section" appReveal>
+            <header class="section-header">
+              <p class="section-header__eyebrow">{{ 'master.page.historyEyebrow' | translate }}</p>
+              <h2>{{ 'master.page.historyTitle' | translate }} <em>{{ 'master.page.historyEm' | translate }}</em></h2>
+            </header>
+            <ol class="mp-timeline">
+              @for (p of places(); track p.id) {
+                <li class="mp-timeline__item" [class.is-current]="p.isCurrent">
+                  <div class="mp-timeline__when">{{ period(p) }}</div>
+                  <div class="mp-timeline__what">
+                    @if (p.salonId) {
+                      <a [routerLink]="['/salons', p.salonId]">{{ p.salonName }}</a>
+                    } @else {
+                      {{ p.salonName }}
+                    }
+                    @if (p.position) { <span class="mp-timeline__pos">{{ p.position }}</span> }
+                  </div>
+                </li>
+              }
+            </ol>
+          </section>
+        }
+      </div>
+
+      <!-- Lightbox -->
+      @if (openPhoto(); as ph) {
+        <div class="mp-lightbox" role="dialog" aria-modal="true" (click)="open.set(null)">
+          <img [src]="serverUrl + ph.src" [alt]="('procedure.' + ph.type) | translate" (click)="$event.stopPropagation()" />
+          @if (shown().length > 1) {
+            <button type="button" class="mp-lightbox__nav mp-lightbox__nav--prev" (click)="$event.stopPropagation(); step(-1)" aria-label="←">←</button>
+            <button type="button" class="mp-lightbox__nav mp-lightbox__nav--next" (click)="$event.stopPropagation(); step(1)" aria-label="→">→</button>
+          }
+          <button type="button" class="mp-lightbox__close" (click)="open.set(null)" [attr.aria-label]="'common.close' | translate">✕</button>
+          <span class="mp-lightbox__count">{{ (open() ?? 0) + 1 }} / {{ shown().length }}</span>
+        </div>
+      }
+    }
+  }
+}

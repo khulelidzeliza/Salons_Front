@@ -15,7 +15,9 @@ const config: CodegenConfig = {
       config: {
         enumsAsTypes: true,
           scalars: {
-          DateTime: 'string',  
+          DateTime: 'string',
+          LocalDate: 'string',
+          Date: 'string',  
         },
 
       },

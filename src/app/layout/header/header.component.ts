@@ -1,3 +1,4 @@
+import { env } from '../../../environments/environment';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Component, HostListener, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -40,6 +41,7 @@ export class HeaderComponent {
   readonly HomeIcon = House;
 
   readonly user = this.store.selectSignal(UserSelectors.getUser);
+  readonly serverUrl = env.SERVER_URL;
   readonly isOrganizer = computed(() => this.user()?.role === 'ORGANIZATOR');
   readonly initials = computed(() =>
     (this.user()?.userName ?? '')

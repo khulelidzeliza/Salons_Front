@@ -1,14 +1,28 @@
 @if (user(); as user) {
   <section class="profile-banner">
     <div class="profile-banner__identity">
-      <div class="profile-banner__avatar"><span>{{ initials() }}</span></div>
+      <div class="profile-banner__avatar-wrap">
+        <button type="button" class="profile-banner__avatar" (click)="photoInput.click()" [disabled]="uploading()"
+          [attr.aria-label]="'profile.photo.change' | translate">
+          @if (user.profilePicture) {
+            <img [src]="serverUrl + user.profilePicture" [alt]="user.userName" width="120" height="120" />
+          } @else {
+            <span>{{ initials() }}</span>
+          }
+          <span class="profile-banner__avatar-edit" aria-hidden="true">{{ uploading() ? '…' : '✎' }}</span>
+        </button>
+        <input #photoInput type="file" accept="image/jpeg,image/png,image/webp" hidden (change)="onPhoto($event)" />
+        @if (user.profilePicture && !uploading()) {
+          <button type="button" class="profile-banner__photo-remove" (click)="removePhoto()">{{ 'profile.photo.remove' | translate }}</button>
+        }
+      </div>
 
       <div class="profile-banner__info">
         <span class="profile-banner__role">
-          {{ (user.role === 'ORGANIZATOR' ? 'profile.info.organizerAccount' : 'profile.info.clientAccount') | translate }}
+          {{ (user.role === 'ORGANIZATOR' ? 'profile.info.organizerAccount' : user.role === 'MASTER' ? 'profile.info.masterAccount' : 'profile.info.clientAccount') | translate }}
         </span>
         <h1 class="profile-banner__name">{{ user.userName }}</h1>
-        <p class="profile-banner__meta">{{ user.email }} · {{ 'profile.info.memberSince' | translate: { year: (user.createdAt | date: 'y') } }}</p>
+        <p class="profile-banner__meta">@if (user.email) {{{ user.email }} · }{{ 'profile.info.memberSince' | translate: { year: (user.createdAt | date: 'y') } }}</p>
       </div>
     </div>
 

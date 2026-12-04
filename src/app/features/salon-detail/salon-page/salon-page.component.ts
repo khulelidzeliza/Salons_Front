@@ -22,6 +22,7 @@ import { GetSalonById } from '../../../store/salon-state/salon-actions';
 import { SalonDetail } from '../../../store/salon-state/salon-modal';
 import { ProcedureType } from '../../../../generated/graphql';
 import { ProcedureEditorComponent, EditableProcedure } from '../../../shared/procedure-editor/procedure-editor.component';
+import { SalonTeamComponent } from '../components/salon-team/salon-team.component';
 
 type SalonProcedure = NonNullable<SalonDetail['procedures']>[number];
 
@@ -38,6 +39,7 @@ type SalonProcedure = NonNullable<SalonDetail['procedures']>[number];
     SalonContactComponent,
     SalonActionBarComponent,
     SalonReviewsComponent,
+    SalonTeamComponent,
     ProcedureEditorComponent,
     EditSalonModalComponent,
     ConfirmModalComponent,

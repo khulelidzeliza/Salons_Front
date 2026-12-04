@@ -48,6 +48,11 @@ export const routes: Routes = [
   },
 
   {
+    path: 'masters/:id',
+    loadComponent: () => import('./features/masters/master-page/master-page.component'),
+  },
+
+  {
     path: 'salons',
     loadChildren: () =>
       import('./features/salon-detail/routes/salon-details.routing').then(m => m.SALON_DETAILS_ROUTES),
