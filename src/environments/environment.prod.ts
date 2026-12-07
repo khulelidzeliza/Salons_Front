@@ -1,5 +1,7 @@
+// Used by `ng build` (production). Replace YOUR-API with your API's address.
 export const env = {
   production: true,
-  REST_API_URL: 'https://your-production-domain.com/api',
-  GRAPHQL_URL: 'https://your-production-domain.com/graphql',
+  REST_API_URL: 'http://ramesdavarkmevt.runasp.net/graphql//api',
+  GRAPHQL_URL: 'http://ramesdavarkmevt.runasp.net/graphql',
+  SERVER_URL: 'http://ramesdavarkmevt.runasp.net',
 };

@@ -1,0 +1,13 @@
+# Netlify: build the app and serve it as a single-page app (no server-side rendering).
+[build]
+  command = "npm ci && npx ng build"
+  publish = "dist/salon-app/browser"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Every page that isn't a real file → the app's shell, so /salons/3 or /masters/12 work on refresh
+[[redirects]]
+  from = "/*"
+  to = "/index.csr.html"
+  status = 200
