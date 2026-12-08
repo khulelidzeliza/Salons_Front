@@ -20,6 +20,16 @@ export class FooterComponent {
 
   readonly currentYear = new Date().getFullYear();
 
+  readonly open = new Set<string>();
+
+  toggle(title: string): void {
+    this.open.has(title) ? this.open.delete(title) : this.open.add(title);
+  }
+
+  isOpen(title: string): boolean {
+    return this.open.has(title);
+  }
+
   readonly columns: { title: string; links: FooterLink[] }[] = [
     {
       title: 'footer.discover.title',

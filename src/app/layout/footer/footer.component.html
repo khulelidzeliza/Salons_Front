@@ -3,9 +3,7 @@
     <div class="site-footer__top">
       <div class="site-footer__brand">
         <p class="site-footer__eyebrow">{{ 'footer.eyebrow' | translate }}</p>
-        <p class="site-footer__pitch">
-          {{ 'footer.pitch' | translate }} <em>{{ 'footer.pitchEm' | translate }}</em>
-        </p>
+        <p class="site-footer__pitch">{{ 'footer.pitch' | translate }}</p>
         <div class="site-footer__socials">
           <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
             <lucide-icon [img]="InstagramIcon" [size]="18"></lucide-icon>
@@ -20,8 +18,8 @@
       </div>
 
       @for (col of columns; track col.title) {
-        <div class="site-footer__col">
-          <h5>{{ col.title | translate }}</h5>
+        <div class="site-footer__col" [class.is-open]="isOpen(col.title)">
+          <h5 (click)="toggle(col.title)">{{ col.title | translate }} <span class="chevron">{{ isOpen(col.title) ? '^' : 'v' }}</span></h5>
           <ul>
             @for (l of col.links; track l.label) {
               <li><a [routerLink]="l.link" [queryParams]="l.query">{{ l.label | translate }}</a></li>
