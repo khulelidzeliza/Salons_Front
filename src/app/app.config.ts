@@ -25,7 +25,7 @@ import { LanguageService } from './core/i18n/language.service';
 
 const nzConfig: NzConfig = {
   notification: {
-    nzPlacement: 'bottomRight',
+    nzPlacement: 'bottom',
     nzDuration: 4000,
     nzMaxStack: 3,
     nzPauseOnHover: true,
@@ -65,10 +65,8 @@ export const appConfig: ApplicationConfig = {
       }),
 
      provideStore(
-      [UserState , SalonState , ProcedureState, ], 
+      [UserState , SalonState , ProcedureState, ],
       withNgxsReduxDevtoolsPlugin({ disabled: !isDevMode() })
     ),
   ],
 };
-
-
