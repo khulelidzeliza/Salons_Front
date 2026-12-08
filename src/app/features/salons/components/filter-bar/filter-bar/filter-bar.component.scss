@@ -180,6 +180,10 @@
     max-width: 480px;
     max-height: calc(100vh - 16px);
     overflow-y: auto;
+
+    @media (min-width: 761px) {
+      max-height: min(calc(100vh - 48px), 560px);
+    }
     box-sizing: border-box;
     padding: 12px 24px 24px;
     border-radius: var(--radius-xl);
@@ -226,10 +230,13 @@
   &__submit { width: 100%; margin-top: 26px; }
 
   @media (max-width: 760px) {
-    align-items: flex-end;
+    align-items: center;
     &__panel {
+      max-width: 420px;
+      max-height: min(calc(100vh - 140px), 500px);
       transform: translateY(40px);
-      padding-bottom: calc(24px + env(safe-area-inset-bottom));
+      padding: 12px 20px 20px;
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
     }
   }
 }

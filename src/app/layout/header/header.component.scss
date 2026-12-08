@@ -113,7 +113,7 @@
   }
   @media (max-width: 760px) {
     &__bar { padding-left: 18px; }
-    &__icon, &__add, &__logout, &__username { display: none; }
+    &__icon, &__add, &__logout, &__username, &__signin { display: none; }
     &__account { padding: 0 6px; }
   }
 }
